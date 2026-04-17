@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Data Exchange System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: url("https://images.unsplash.com/photo-1504439468489-c8920d796a29") no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+        }
+
+        .overlay {
+            background: rgba(255,255,255,0.85);
+            min-height: 100vh;
+            padding-top: 50px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: auto;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            padding: 10px;
+            width: 70%;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .status {
+            font-weight: bold;
+            color: green;
+        }
+
+        .warning {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="overlay">
+
+<div class="box">
+    <h2>Federated Patient Search</h2>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Enter patient name" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if data %}
+    <div class="result">
+        <h3>Patient Record</h3>
+        <p><b>Name:</b> {{ data[0] }}</p>
+        <p><b>DOB:</b> {{ data[1] }}</p>
+        <p><b>Hospital A Disease:</b> {{ data[2] }}</p>
+        <p><b>Hospital B Disease:</b> {{ data[3] }}</p>
+
+        <p class="status">Status: {{ status }}</p>
+
+        {% if warning %}
+        <p class="warning">{{ warning }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+</div>
+
+</body>
+</html>s
